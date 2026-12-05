@@ -1,4 +1,5 @@
 import contributorsData from '../data/contributors.json';
+import { legacySlugs } from './contributorAliases.js';
 
 const avatarFiles = import.meta.glob('/static/avatar/**/*', {
     query: '?url',
@@ -18,28 +19,26 @@ function getAvatar(path) {
 
 const slugs = Object.keys(contributorsData).sort();
 
-// Contributors whose file was renamed, mapped to the current slug so the
-// old /pages/contributors/<slug>/ links from the previous site keep working.
-const legacySlugs = {
-    'daniel-krämer': 'daniel-kramer',
-};
+export { slugs };
 
-export { slugs, legacySlugs };
+function resolveSlug(slug) {
+    return Object.hasOwn(legacySlugs, slug) ? legacySlugs[slug] : slug;
+}
 
 export function sourcePathFor(requestedSlug) {
-    const slug = legacySlugs[requestedSlug] ?? requestedSlug;
+    const slug = resolveSlug(requestedSlug);
 
-    return contributorsData[slug] ? `src/contributors/${slug}.adoc` : null;
+    return Object.hasOwn(contributorsData, slug) ? `src/contributors/${slug}.adoc` : null;
 }
 
 export function loadContributor(requestedSlug) {
-    const slug = legacySlugs[requestedSlug] ?? requestedSlug;
-    const entry = contributorsData[slug];
+    const slug = resolveSlug(requestedSlug);
 
-    if (!entry) {
+    if (!Object.hasOwn(contributorsData, slug)) {
         throw new Error(`Contributor "${slug}" not found.`);
     }
 
+    const entry = contributorsData[slug];
     return {
         slug,
         html: entry.html,

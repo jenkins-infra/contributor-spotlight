@@ -3,7 +3,7 @@
 def commonCustomEnvs = ["GITHUB_BRANCH=${env.CHANGE_ID ? env.CHANGE_TARGET : env.BRANCH_NAME}"]
 
 buildWebsite([
-  deployFolder: 'dist',
+  deployFolder: 'build/client',
   customEnvsDevelopment: commonCustomEnvs,
   customEnvsProduction: commonCustomEnvs,
 ])

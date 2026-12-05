@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Github, Linkedin } from 'lucide-react';
+import { IoLogoGithub, IoLogoLinkedin } from 'react-icons/io5';
 import XIcon from '../XIcons';
 import './ContributorCard.css';
 
@@ -69,7 +69,7 @@ function ContributorCard({ contributor }) {
                             rel='noopener noreferrer'
                             aria-label={`${contributorName} on GitHub`}
                         >
-                            <Github size={18} />
+                            <IoLogoGithub size={18} aria-hidden='true' />
                         </a>
                     )}
 
@@ -81,7 +81,7 @@ function ContributorCard({ contributor }) {
                             rel='noopener noreferrer'
                             aria-label={`${contributorName} on LinkedIn`}
                         >
-                            <Linkedin size={18} />
+                            <IoLogoLinkedin size={18} aria-hidden='true' />
                         </a>
                     )}
 

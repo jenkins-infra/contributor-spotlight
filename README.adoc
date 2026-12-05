@@ -56,3 +56,17 @@ npm run lint
 ----
 
 Note: Please run Prettier and ESLint before submitting a PR.
+
+== Build and preview
+
+[source,bash]
+----
+npm run build
+npm run preview
+----
+
+The build generates contributor data from AsciiDoc and prerenders the homepage,
+contributor pages, and legacy contributor URLs with React Router. Deploy
+`build/client` as a static site; no Node.js server is needed in production.
+The deployed host must serve `__spa-fallback.html` with HTTP 404 for missing
+paths, after checking for existing static files.

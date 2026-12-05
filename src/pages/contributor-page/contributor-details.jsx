@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { Head } from 'vite-react-ssg';
-import { ArrowLeft, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
+import { IoLogoGithub, IoLogoLinkedin } from 'react-icons/io5';
 
 import XIcon from '../../components/XIcons';
 import { loadContributor } from '../../utils/contributorLoad';
@@ -28,15 +28,13 @@ export default function ContributorPage() {
 
     return (
         <>
-            <Head>
-                <title>{title}</title>
-                <meta name='description' content={tagLine ?? ''} />
-                <meta property='og:title' content={title} />
-                <meta property='og:description' content={tagLine ?? ''} />
-                <meta property='og:image' content={ogImage} />
-                <meta property='og:url' content={ogUrl} />
-                <link rel='canonical' href={ogUrl} />
-            </Head>
+            <title>{title}</title>
+            <meta name='description' content={tagLine ?? ''} />
+            <meta property='og:title' content={title} />
+            <meta property='og:description' content={tagLine ?? ''} />
+            <meta property='og:image' content={ogImage} />
+            <meta property='og:url' content={ogUrl} />
+            <link rel='canonical' href={ogUrl} />
 
             <div className='contributor-page'>
                 <aside className='contributor-sidebar'>
@@ -90,7 +88,7 @@ export default function ContributorPage() {
                                     className='social-link'
                                     aria-label='GitHub'
                                 >
-                                    <Github size={18} />
+                                    <IoLogoGithub size={18} aria-hidden='true' />
                                 </a>
                             )}
 
@@ -102,7 +100,7 @@ export default function ContributorPage() {
                                     className='social-link'
                                     aria-label='LinkedIn'
                                 >
-                                    <Linkedin size={18} />
+                                    <IoLogoLinkedin size={18} aria-hidden='true' />
                                 </a>
                             )}
 

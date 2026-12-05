@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Head } from 'vite-react-ssg';
 import Fuse from 'fuse.js';
 
 import { slugs, loadContributor } from '../../utils/contributorLoad';
@@ -46,9 +45,14 @@ function LandingPage() {
 
     return (
         <main className='landing-page'>
-            <Head>
-                <title>Jenkins Contributor Spotlight</title>
-            </Head>
+            <title>Jenkins Contributor Spotlight</title>
+            <meta property='og:title' content='Jenkins Contributor Spotlight' />
+            <meta property='og:image' content='https://contributors.jenkins.io/opengraph.png' />
+            <meta property='og:url' content='https://contributors.jenkins.io' />
+            <meta
+                property='og:description'
+                content='Contributors behind Jenkins and the people shaping its community around the world.'
+            />
 
             <HeroSection />
 
