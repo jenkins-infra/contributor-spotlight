@@ -13,7 +13,7 @@
     max-width: 85vw;
     background: var(--color-bg-sidebar);
 
-    padding: 30px;
+    padding: 24px;
 
     position: sticky;
     top: 0;
@@ -26,7 +26,7 @@
 
 .back-link {
     width: 100%;
-    margin-bottom: 60px;
+    margin-bottom: 32px;
 
     display: flex;
     align-items: center;
@@ -44,7 +44,7 @@
     border-radius: 50%;
     object-fit: cover;
 
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .contributor-sidebar h1 {
@@ -56,23 +56,27 @@
 }
 
 .pronouns {
-    margin: 10px 0;
+    margin: 8px 0;
     color: var(--color-accent);
 }
 
+.location {
+    margin: 8px 0;
+}
+
 .meta {
-    margin-top: 24px;
+    margin-top: 16px;
     text-align: center;
 }
 
 .meta p {
-    margin: 10px 0;
+    margin: 8px 0;
     color: var(--color-text);
 }
 
 .contributor-content {
     flex: 1;
-    padding: 40px 50px;
+    padding: 32px 36px;
     overflow-x: hidden;
     background: var(--color-bg-os);
 }
@@ -128,14 +132,14 @@
 }
 
 .adoc-content h3 {
-    margin: 1.5rem 0 1rem;
+    margin: 1.25rem 0 0.75rem;
     color: var(--color-accent);
     font-size: 1.6rem;
     font-weight: 700;
 }
 
 .adoc-content p {
-    margin: 0 0 1.2rem;
+    margin: 0 0 1rem;
 
     font-size: 1rem;
     color: var(--color-text);
@@ -207,12 +211,15 @@
 
     .contributor-sidebar {
         position: static;
+        box-sizing: border-box;
         width: 100%;
+        max-width: none;
         height: auto;
+        padding: 20px 16px;
     }
 
     .contributor-content {
-        padding: 24px;
+        padding: 20px 16px;
     }
 }
 
@@ -221,7 +228,7 @@
     justify-content: center;
     align-items: center;
     gap: 1rem;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
 }
 
 .social-link {
