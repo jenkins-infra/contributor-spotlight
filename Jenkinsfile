@@ -1,3 +1,3 @@
 buildWebsite([
-  deployFolder: 'public',
+  deployFolder: 'build/client',
 ])
