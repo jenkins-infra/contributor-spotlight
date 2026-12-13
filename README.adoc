@@ -4,41 +4,69 @@ This feature showcases the top contributors of the Jenkins project at link:https
 
 == 🚀 Quick start
 
-Requires Node.js (CI uses the version from packer-images agents; NodeJS 24.15)
+Requires Node.js (see .tool-versions for the exact version; CI uses the version from packer-images agents)
 
-**Install dependencies**
+0. **Clone the Repository**
 
-Run the following commands in your terminal:
-
++
 [source,bash]
 ----
-cd contributor-spotlight/
+git clone https://github.com/YOUR_USERNAME/contributor-spotlight.git
+cd contributor-spotlight
+----
+
+1. **Install dependencies**
+
+    Run the following commands in your terminal:
++
+[source,bash]
+----
 npm ci
 ----
 
-**Run the development environment**
+2. **Run the development environment**
 
+    Run the following commands in your terminal:
++
 [source,bash]
 ----
-npm run clean && npm run develop
+npm run dev
 ----
 
-**Access the application**
+3. **Access the application**
 
-Once the code is running, the site should be up at http://localhost:8000.
+    Once the code is running, the site should be up at http://localhost:5173.
 
-**Format code with Prettier**
+4. **To run Prettier**
 
+    Run the following commands in your terminal:
++
 [source,bash]
 ----
 npm run format
 ----
 
-**Lint code with ESLint**
+5. **To run ESLint**
 
+    Run the following commands in your terminal:
++
 [source,bash]
 ----
 npm run lint
 ----
 
 Note: Please run Prettier and ESLint before submitting a PR.
+
+== Build and preview
+
+[source,bash]
+----
+npm run build
+npm run preview
+----
+
+The build generates contributor data from AsciiDoc and prerenders the homepage,
+contributor pages, and legacy contributor URLs with React Router. Deploy
+`build/client` as a static site; no Node.js server is needed in production.
+The deployed host must serve `__spa-fallback.html` with HTTP 404 for missing
+paths, after checking for existing static files.
