@@ -10,11 +10,7 @@ const avatarFiles = import.meta.glob('/static/avatar/**/*', {
 function getAvatar(path) {
     if (!path) return '';
 
-    const match = Object.entries(avatarFiles).find(([key]) =>
-        key.endsWith(path)
-    );
-
-    return match?.[1] ?? '';
+    return avatarFiles[`/static/${path}`] ?? '';
 }
 
 const slugs = Object.keys(contributorsData).sort();
